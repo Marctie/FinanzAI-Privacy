@@ -19,7 +19,7 @@
 <body>
   <div class="lang-switch"><a href="index.html">← Versione italiana</a></div>
   <h1>FinanzAI Privacy Policy</h1>
-  <p class="updated">Last updated: 17 November 2026 (app version 1.1.0)</p>
+  <p class="updated">Last updated: 27 November 2026 (app version 1.2.0)</p>
 
   <p>FinanzAI ("the App") is a personal finance app available for Android and as a web app (including iPhone). This
   policy explains which data is processed and how, in accordance with Regulation (EU) 2016/679 (GDPR) and the
@@ -28,22 +28,30 @@
   <h2>1. Data controller</h2>
   <p>The data controller is the developer of FinanzAI. For any privacy request: <strong>marco.p.develop@gmail.com</strong>.</p>
 
-  <h2>2. Using the App without an account: data stays on the device</h2>
-  <p>The App also works without an account. In that case transactions, budgets, goals, categories, loyalty cards and
-  preferences stay <strong>only on your device</strong> and are not sent to the developer.</p>
+  <h2>2. Your financial data stays on your device, encrypted</h2>
+  <p>Transactions, budgets, goals, categories, personal loyalty cards and preferences stay <strong>only on your
+  device</strong>, <strong>even if you have an account</strong>, and are not sent to the developer. Since version 1.2.0
+  they are stored <strong>encrypted</strong> (AES-256-GCM) with a key that never leaves the device; if you enable the
+  lock PIN or password, the key is itself protected by that code and the data cannot be read without it.</p>
 
-  <h2>3. Optional account and sync</h2>
+  <h2>3. Optional account</h2>
   <p>If you create an account (optional), the following is processed:</p>
   <ul>
     <li><strong>email and password</strong> (the password is stored only in hashed form) to sign in;</li>
     <li>the <strong>display name</strong> you choose, shown to the other members of your wallets;</li>
-    <li>your <strong>personal financial data</strong> (transactions, budgets, goals, categories, personal loyalty
-      cards) and <strong>preferences</strong> (theme, currency, notifications, reminder time and time zone), to keep them
-      in sync across your devices;</li>
+    <li>your <strong>preferences</strong> (theme, currency, notifications, reminder time and time zone), to send
+      notifications at the time you chose;</li>
+    <li>only if you request it with "Save encrypted backup to the cloud": an <strong>encrypted backup copy</strong> of
+      your financial data. Encryption happens on your device with a password only you know: the developer and the
+      hosting provider only receive unreadable data and cannot decrypt it. You can delete the backup at any time from
+      the App;</li>
     <li>a password <strong>recovery code</strong>, stored only as a hash (not readable).</li>
   </ul>
   <p>Data is stored on <strong>Supabase</strong> (servers in the European Union, Ireland), acting as data processor.
   Connections are always encrypted (HTTPS) and row-level access rules make sure each user only sees their own data.</p>
+  <p>Up to version 1.1.2, the personal financial data of users with an account was synchronised automatically (in
+  readable form, protected by the access rules). Since version 1.2.0 this no longer happens; the App flags any old
+  unencrypted backup and lets you replace it with an encrypted one or delete it.</p>
 
   <h2>4. Shared wallets and shared loyalty cards</h2>
   <p>If you create a wallet or join one with an invite code, the wallet's expenses (description, amount, date, who
@@ -83,13 +91,15 @@
   the code number is read.</p>
 
   <h2>9. Manual backup</h2>
-  <p>You can export your data to a JSON or CSV file. The file stays under your control: the developer has no access to it.</p>
+  <p>You can export your data to a backup file <strong>encrypted with a password</strong> you choose, or to a CSV file
+  (not encrypted) for spreadsheets. Files stay under your control: the developer has no access to them.</p>
 
   <h2 id="account-deletion">10. Retention and deletion (account deletion)</h2>
   <ul>
-    <li>Without an account: data stays on the device until you delete it ("Delete all data") or uninstall the App.</li>
+    <li>Data on the device stays until you delete it ("Delete all data") or uninstall the App (on iPhone: by removing
+      its icon from the Home Screen).</li>
     <li>With an account: you can delete your account at any time from <strong>Settings → Account → Delete
-      account</strong>. Account, synced personal data, preferences and push subscriptions are deleted immediately, and
+      account</strong>. Account, cloud backup, preferences and push subscriptions are deleted immediately, and
       you are removed from all wallets (wallets with no remaining members are deleted).</li>
       <li>You can also request deletion of your account and data without the App by writing to <strong>marco.p.develop@gmail.com</strong> from your account's email address: requests are handled within 30 days. Technical usage and error events are kept for at most 90 days.</li>
 </ul>
